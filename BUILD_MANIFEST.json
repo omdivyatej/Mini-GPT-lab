@@ -1,0 +1,19 @@
+{
+  "part1_notebook_cells": 14,
+  "part2_notebook_cells": 1,
+  "full_view_source_lines": 270,
+  "faq_items": 27,
+  "architecture_parameters": 842817,
+  "files": [
+    ".nojekyll",
+    "requirements.txt",
+    "BUILD_MANIFEST.json",
+    "README.md",
+    "minigpt_part1_step_by_step.ipynb",
+    "minigpt_part2_full_view_one_cell.ipynb",
+    "docs/architecture.png",
+    "docs/architecture.svg",
+    "docs/full_view.txt",
+    "docs/index.html"
+  ]
+}
