@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniGPT Learning Lab</title>
+<style>
+:root{--ink:#171a2b;--muted:#697086;--line:#e6e8f0;--paper:#fbfbfe;--panel:#fff;--violet:#6758d7;--violet-soft:#f0edff;--blue:#eaf2ff;--green:#eaf8f0;--orange:#fff3e5;--shadow:0 12px 40px rgba(37,40,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:42px max(24px,calc((100vw - 1380px)/2)) 28px;background:radial-gradient(circle at 85% 0%,#e9e4ff 0,transparent 35%),linear-gradient(120deg,#fff,#f6f7ff);border-bottom:1px solid var(--line)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:750;color:var(--violet)}h1{font-size:clamp(32px,4vw,54px);line-height:1.05;letter-spacing:-.045em;margin:10px 0 12px}.intro{max-width:780px;color:var(--muted);font-size:17px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{padding:7px 11px;border:1px solid #e2defd;border-radius:999px;background:#fff;font-size:12px;color:#45405f}
+main{max-width:1380px;margin:0 auto;padding:25px 24px 70px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}.tab{border:0;background:transparent;padding:13px 16px;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}.tab[aria-selected=true]{color:var(--violet);border-color:var(--violet)}.panel{display:none}.panel.active{display:block}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:8px 0 18px}.section-head h2{font-size:25px;margin:0;letter-spacing:-.03em}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}.map-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tool{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}.tool:hover{border-color:var(--violet);color:var(--violet)}.map-wrap{overflow:auto;max-height:78vh;background:#f2f4ff;border-radius:15px;border:1px solid var(--line);touch-action:pan-y}.map-wrap img{display:block;width:100%;height:auto;max-width:none;transform-origin:top left;transition:transform .18s ease;cursor:zoom-in}.svg-title{font:800 34px Inter,system-ui;fill:#22243a}.svg-sub{font:16px Inter,system-ui;fill:#71778b}.node rect{fill:#fff;stroke:#dfe3ef;stroke-width:2}.node.purple rect{fill:#f5f1ff;stroke:#dcd3ff}.node.blue rect{fill:#f0f6ff;stroke:#d6e4ff}.node.green rect{fill:#f0fbf4;stroke:#d4efdc}.node.orange rect{fill:#fff7ed;stroke:#f4dfc5}.node-title{font:700 18px Inter,system-ui;fill:#24273c}.node-body{font:14px Inter,system-ui;fill:#464b61}.node-small{font:12px Inter,system-ui;fill:#70778b}.arrow{fill:none;stroke:#8b93a7;stroke-width:4;marker-end:url(#arrow)}.thin-arrow{fill:none;stroke:#a4aabd;stroke-width:2.5;marker-end:url(#arrow)}.footnote{font:13px Inter,system-ui;fill:#71778b}
+.grid-two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}.metric-list{display:grid;gap:9px}.metric{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:#f8f8fc;border-radius:11px}.metric strong{font-variant-numeric:tabular-nums}.note{font-size:13px;color:var(--muted)}
+.source-toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.search{min-width:230px;max-width:420px;width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:11px;font:inherit}.source-intro{max-width:820px;color:var(--muted)}.source-panel{padding:10px 0;background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.source-row{position:relative;display:flex;gap:14px;padding:4px 18px;min-height:27px;align-items:baseline;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.source-row:hover{background:#f3f1ff}.source-row[data-tip]{cursor:help}.source-row[data-tip]:hover:after{content:attr(data-tip);position:absolute;z-index:5;left:min(300px,25%);top:26px;max-width:470px;padding:12px 14px;border-radius:12px;background:#24243a;color:#fff;box-shadow:0 12px 30px #2222;font:13px/1.5 Inter,system-ui;white-space:normal}.line-no{color:#a0a4b3;min-width:30px;text-align:right;user-select:none}.source-text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#30344a}.faq-layout{display:grid;grid-template-columns:250px 1fr;gap:18px}.faq-nav{align-self:start;position:sticky;top:18px}.faq-nav p{margin:0;color:var(--muted);font-size:13px}.faq-list{display:grid;gap:9px}.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.faq-item summary{font-weight:720;cursor:pointer}.faq-item p{margin:10px 0 2px;color:#565d72}.footer{margin-top:28px;color:#8a8fa0;font-size:12px;text-align:center}
+@media(max-width:850px){.grid-two,.faq-layout{grid-template-columns:1fr}.faq-nav{position:static}.source-row{font-size:11px;padding:4px 8px}.source-row[data-tip]:hover:after{left:12px;right:12px;max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">A learning project · from first principles to inference</div><h1>MiniGPT Learning Lab</h1><p class="intro">A zoomable map of the model, a full-code overview with hover notes, and one consolidated home for the questions and confusions we worked through.</p><div class="stats"><span class="pill">65-character vocabulary</span><span class="pill">4 Transformer blocks</span><span class="pill">4 attention heads</span><span class="pill">842,817 parameters</span><span class="pill">Tiny Shakespeare</span></div></header>
+<main>
+<nav class="tabs" role="tablist" aria-label="Learning sections"><button class="tab" role="tab" aria-selected="true" data-tab="map">01 · Zoom-out map</button><button class="tab" role="tab" aria-selected="false" data-tab="source">02 · Full-view code</button><button class="tab" role="tab" aria-selected="false" data-tab="questions">03 · Questions & lessons</button></nav>
+<section class="panel active" id="map" role="tabpanel"><div class="section-head"><div><h2>Complete architecture — with the Transformer block expanded</h2><div class="muted">The full model flow, Q/K/V projections, four attention heads, both residual paths, feed-forward network, training and generation — all in one diagram.</div></div><div class="map-tools"><button class="tool" id="zoomOut">− Zoom out</button><button class="tool" id="zoomIn">+ Zoom in</button><button class="tool" id="fit">Fit view</button></div></div>
+<div class="card"><div class="map-wrap" id="mapWrap"><img id="architecture" src="architecture.svg" alt="Complete MiniGPT architecture with token and positional embeddings, four Transformer blocks, expanded causal multi-head attention and Q/K/V projections, residual connections, feed-forward network, final LayerNorm, LM head, training and generation paths, and the parameter count." loading="eager">
+</div><p class="note">This is the complete, expanded architecture diagram. Use the zoom controls or scroll within the image to inspect each operation and tensor shape. <a href="architecture.png" target="_blank" rel="noopener">Open full-resolution PNG</a> · <a href="architecture.svg" target="_blank" rel="noopener">Open scalable SVG</a>.</p></div>
+<div class="grid-two"><div class="card"><h3>Parameter map</h3><div class="metric-list"><div class="metric"><span>Token embedding · 65 × 128</span><strong>8,320</strong></div><div class="metric"><span>Position embedding · 256 × 128</span><strong>32,768</strong></div><div class="metric"><span>Attention projections · per block</span><strong>66,048</strong></div><div class="metric"><span>Feed-forward · per block</span><strong>131,712</strong></div><div class="metric"><span>Two LayerNorms · per block</span><strong>512</strong></div><div class="metric"><span>Four Transformer blocks</span><strong>793,088</strong></div><div class="metric"><span>Final LayerNorm</span><strong>256</strong></div><div class="metric"><span>LM head · 128 → 65</span><strong>8,385</strong></div><div class="metric"><span><b>Total trainable parameters</b></span><strong>842,817</strong></div></div></div><div class="card"><h3>What happens at one position?</h3><p><b>Input character</b> becomes a 128-number token vector. Its position vector is added. The Transformer stack updates that representation using past/current context, then the LM head produces 65 scores.</p><p><b>During training:</b> compare those scores with the next-character target using cross-entropy.</p><p><b>During generation:</b> take the last position's 65 scores, apply softmax, sample one ID, append it, and repeat.</p><p class="note">The first run's recorded loss fell from ~3.98 to ~1.96 train / ~2.04 validation at step 1,500. Output had learned play-like structure, but was not yet reliably coherent.</p></div></div></section>
+<section class="panel" id="source" role="tabpanel"><div class="section-head"><div><h2>Full-view source</h2><div class="source-intro">The complete implementation in one continuous view, so you can scan every function without jumping between notebook cells. Hover highlighted lines for the reasoning, gotchas, and tricks behind them. The text is shown as individual plain-text lines rather than a fenced code block.</div></div></div><div class="source-toolbar"><input class="search" id="sourceSearch" placeholder="Find a function, layer, tensor name…"><span class="note" id="sourceCount">Loading full view…</span></div><div class="source-panel" id="sourcePanel"><div class="source-row"><span class="line-no">001</span><span class="source-text"># 1. Imports and configuration</span></div>
+<div class="source-row"><span class="line-no">002</span><span class="source-text"># PyTorch supplies tensors, neural-network layers, and the optimizer.</span></div>
+<div class="source-row"><span class="line-no">003</span><span class="source-text">import math</span></div>
+<div class="source-row"><span class="line-no">004</span><span class="source-text">import os</span></div>
+<div class="source-row"><span class="line-no">005</span><span class="source-text">import urllib.request</span></div>
+<div class="source-row"><span class="line-no">006</span><span class="source-text">from pathlib import Path</span></div>
+<div class="source-row"><span class="line-no">007</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">008</span><span class="source-text">import torch</span></div>
+<div class="source-row"><span class="line-no">009</span><span class="source-text">import torch.nn as nn</span></div>
+<div class="source-row"><span class="line-no">010</span><span class="source-text">import torch.nn.functional as F</span></div>
+<div class="source-row"><span class="line-no">011</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">012</span><span class="source-text"># The T4 in Colab will be selected automatically when available.</span></div>
+<div class="source-row"><span class="line-no">013</span><span class="source-text">device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;</span></div>
+<div class="source-row"><span class="line-no">014</span><span class="source-text">print(&quot;Device:&quot;, device)</span></div>
+<div class="source-row"><span class="line-no">015</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">016</span><span class="source-text"># These are the exact model settings we used while learning MiniGPT.</span></div>
+<div class="source-row"><span class="line-no">017</span><span class="source-text">BATCH_SIZE = 64</span></div>
+<div class="source-row" data-tip="Context window: each training example gives the model 256 characters of history. During generation, older characters are cropped once this limit is exceeded."><span class="line-no">018</span><span class="source-text">BLOCK_SIZE = 256       # The model can look back at at most 256 characters.</span></div>
+<div class="source-row" data-tip="Embedding width: every character becomes a vector with 128 learned numbers. It is also the width passed through each Transformer block."><span class="line-no">019</span><span class="source-text">N_EMBD = 128           # Every token is represented by a 128-number vector.</span></div>
+<div class="source-row"><span class="line-no">020</span><span class="source-text">N_HEAD = 4</span></div>
+<div class="source-row"><span class="line-no">021</span><span class="source-text">N_LAYER = 4</span></div>
+<div class="source-row"><span class="line-no">022</span><span class="source-text">DROPOUT = 0.1</span></div>
+<div class="source-row" data-tip="128 / 4 = 32. Each attention head gets a 32-dimensional slice. The four heads together still total 128 features."><span class="line-no">023</span><span class="source-text">HEAD_DIM = N_EMBD // N_HEAD  # 128 features split across 4 heads = 32 each.</span></div>
+<div class="source-row"><span class="line-no">024</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">025</span><span class="source-text">LEARNING_RATE = 3e-4</span></div>
+<div class="source-row"><span class="line-no">026</span><span class="source-text">MAX_ITERS = 2000</span></div>
+<div class="source-row"><span class="line-no">027</span><span class="source-text">EVAL_INTERVAL = 500</span></div>
+<div class="source-row"><span class="line-no">028</span><span class="source-text">EVAL_BATCHES = 20</span></div>
+<div class="source-row"><span class="line-no">029</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">030</span><span class="source-text">assert N_EMBD % N_HEAD == 0</span></div>
+<div class="source-row"><span class="line-no">031</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">032</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">033</span><span class="source-text"># 2. Download Tiny Shakespeare</span></div>
+<div class="source-row"><span class="line-no">034</span><span class="source-text"># The file is plain text. We train on character IDs, not on whole words.</span></div>
+<div class="source-row"><span class="line-no">035</span><span class="source-text">data_path = Path(&quot;input.txt&quot;)</span></div>
+<div class="source-row"><span class="line-no">036</span><span class="source-text">if not data_path.exists():</span></div>
+<div class="source-row"><span class="line-no">037</span><span class="source-text">    url = &quot;https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt&quot;</span></div>
+<div class="source-row"><span class="line-no">038</span><span class="source-text">    urllib.request.urlretrieve(url, data_path)</span></div>
+<div class="source-row"><span class="line-no">039</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">040</span><span class="source-text">text = data_path.read_text(encoding=&quot;utf-8&quot;)</span></div>
+<div class="source-row"><span class="line-no">041</span><span class="source-text">print(&quot;Characters in dataset:&quot;, len(text))</span></div>
+<div class="source-row"><span class="line-no">042</span><span class="source-text">print(text[:500])</span></div>
+<div class="source-row"><span class="line-no">043</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">044</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">045</span><span class="source-text"># 3. Character-level tokenizer</span></div>
+<div class="source-row"><span class="line-no">046</span><span class="source-text"># Every distinct character gets one integer ID. The model predicts these IDs.</span></div>
+<div class="source-row" data-tip="The vocabulary is the set of unique characters. Sorting gives a stable mapping so the same character receives the same ID whenever this exact text is used."><span class="line-no">047</span><span class="source-text">chars = sorted(list(set(text)))</span></div>
+<div class="source-row"><span class="line-no">048</span><span class="source-text">vocab_size = len(chars)</span></div>
+<div class="source-row"><span class="line-no">049</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">050</span><span class="source-text">stoi = {ch: i for i, ch in enumerate(chars)}  # string -&gt; integer</span></div>
+<div class="source-row"><span class="line-no">051</span><span class="source-text">itos = {i: ch for i, ch in enumerate(chars)}  # integer -&gt; string</span></div>
+<div class="source-row"><span class="line-no">052</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">053</span><span class="source-text">def encode(s):</span></div>
+<div class="source-row"><span class="line-no">054</span><span class="source-text">    return [stoi[c] for c in s]</span></div>
+<div class="source-row"><span class="line-no">055</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">056</span><span class="source-text">def decode(ids):</span></div>
+<div class="source-row"><span class="line-no">057</span><span class="source-text">    return &quot;&quot;.join(itos[i] for i in ids)</span></div>
+<div class="source-row"><span class="line-no">058</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">059</span><span class="source-text">print(&quot;Vocabulary size:&quot;, vocab_size)  # Tiny Shakespeare gives 65 here.</span></div>
+<div class="source-row"><span class="line-no">060</span><span class="source-text">print(&quot;Example:&quot;, repr(text[:30]), &quot;-&gt;&quot;, encode(text[:30]))</span></div>
+<div class="source-row"><span class="line-no">061</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">062</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">063</span><span class="source-text"># 4. Train/validation split and batches</span></div>
+<div class="source-row"><span class="line-no">064</span><span class="source-text"># x contains a 256-character window. y is the same window shifted by one character.</span></div>
+<div class="source-row"><span class="line-no">065</span><span class="source-text">data = torch.tensor(encode(text), dtype=torch.long)</span></div>
+<div class="source-row"><span class="line-no">066</span><span class="source-text">split_index = int(0.9 * len(data))</span></div>
+<div class="source-row"><span class="line-no">067</span><span class="source-text">train_data = data[:split_index]</span></div>
+<div class="source-row"><span class="line-no">068</span><span class="source-text">val_data = data[split_index:]</span></div>
+<div class="source-row"><span class="line-no">069</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">070</span><span class="source-text">def get_batch(split):</span></div>
+<div class="source-row"><span class="line-no">071</span><span class="source-text">    source = train_data if split == &quot;train&quot; else val_data</span></div>
+<div class="source-row"><span class="line-no">072</span><span class="source-text">    # -1 ensures there is always one extra character available for the target.</span></div>
+<div class="source-row"><span class="line-no">073</span><span class="source-text">    ix = torch.randint(len(source) - BLOCK_SIZE - 1, (BATCH_SIZE,))</span></div>
+<div class="source-row"><span class="line-no">074</span><span class="source-text">    x = torch.stack([source[i:i + BLOCK_SIZE] for i in ix])</span></div>
+<div class="source-row" data-tip="Targets are shifted one character to the right. At each position, the model learns to predict the next character, not reproduce the current one."><span class="line-no">075</span><span class="source-text">    y = torch.stack([source[i + 1:i + BLOCK_SIZE + 1] for i in ix])</span></div>
+<div class="source-row"><span class="line-no">076</span><span class="source-text">    return x.to(device), y.to(device)</span></div>
+<div class="source-row"><span class="line-no">077</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">078</span><span class="source-text">xb, yb = get_batch(&quot;train&quot;)</span></div>
+<div class="source-row"><span class="line-no">079</span><span class="source-text">print(&quot;x:&quot;, xb.shape, &quot;y:&quot;, yb.shape)  # Both: [64, 256]</span></div>
+<div class="source-row"><span class="line-no">080</span><span class="source-text">print(&quot;One input:&quot;, decode(xb[0, :40].tolist()))</span></div>
+<div class="source-row"><span class="line-no">081</span><span class="source-text">print(&quot;Target:   &quot;, decode(yb[0, :40].tolist()))</span></div>
+<div class="source-row"><span class="line-no">082</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">083</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">084</span><span class="source-text"># 5. Multi-head causal self-attention</span></div>
+<div class="source-row"><span class="line-no">085</span><span class="source-text">class MultiHeadSelfAttention(nn.Module):</span></div>
+<div class="source-row"><span class="line-no">086</span><span class="source-text">    def __init__(self):</span></div>
+<div class="source-row"><span class="line-no">087</span><span class="source-text">        super().__init__()</span></div>
+<div class="source-row"><span class="line-no">088</span><span class="source-text">        # Each projection maps 128 features to 128 features. Heads are split after projection.</span></div>
+<div class="source-row"><span class="line-no">089</span><span class="source-text">        self.q_proj = nn.Linear(N_EMBD, N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">090</span><span class="source-text">        self.k_proj = nn.Linear(N_EMBD, N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">091</span><span class="source-text">        self.v_proj = nn.Linear(N_EMBD, N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">092</span><span class="source-text">        self.out_proj = nn.Linear(N_EMBD, N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">093</span><span class="source-text">        self.attn_dropout = nn.Dropout(DROPOUT)</span></div>
+<div class="source-row"><span class="line-no">094</span><span class="source-text">        self.resid_dropout = nn.Dropout(DROPOUT)</span></div>
+<div class="source-row"><span class="line-no">095</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">096</span><span class="source-text">        # True above the diagonal means &quot;this is a future position; block it&quot;.</span></div>
+<div class="source-row"><span class="line-no">097</span><span class="source-text">        self.register_buffer(&quot;causal_mask&quot;, torch.triu(torch.ones(BLOCK_SIZE, BLOCK_SIZE), diagonal=1).bool())</span></div>
+<div class="source-row"><span class="line-no">098</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">099</span><span class="source-text">    def forward(self, x):</span></div>
+<div class="source-row"><span class="line-no">100</span><span class="source-text">        B, T, C = x.shape</span></div>
+<div class="source-row" data-tip="Query asks: what am I looking for? Key asks: what does this position offer? Value is the information mixed into the output. All three are learned projections."><span class="line-no">101</span><span class="source-text">        q = self.q_proj(x)</span></div>
+<div class="source-row"><span class="line-no">102</span><span class="source-text">        k = self.k_proj(x)</span></div>
+<div class="source-row"><span class="line-no">103</span><span class="source-text">        v = self.v_proj(x)</span></div>
+<div class="source-row"><span class="line-no">104</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">105</span><span class="source-text">        # [B,T,128] -&gt; [B,4,T,32]. Each head gets its own 32 features.</span></div>
+<div class="source-row" data-tip="The order changes from [batch, time, features] to [batch, head, time, head_dim]. This makes attention happen independently inside each head."><span class="line-no">106</span><span class="source-text">        q = q.view(B, T, N_HEAD, HEAD_DIM).transpose(1, 2)</span></div>
+<div class="source-row"><span class="line-no">107</span><span class="source-text">        k = k.view(B, T, N_HEAD, HEAD_DIM).transpose(1, 2)</span></div>
+<div class="source-row"><span class="line-no">108</span><span class="source-text">        v = v.view(B, T, N_HEAD, HEAD_DIM).transpose(1, 2)</span></div>
+<div class="source-row"><span class="line-no">109</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">110</span><span class="source-text">        # Every query compares with keys. Divide by sqrt(32) to keep scores stable.</span></div>
+<div class="source-row" data-tip="Each query is compared with every key. Dividing by sqrt(32) prevents dot products from growing too large and making softmax overly sharp."><span class="line-no">111</span><span class="source-text">        scores = (q @ k.transpose(-2, -1)) / math.sqrt(HEAD_DIM)</span></div>
+<div class="source-row" data-tip="Future positions become negative infinity. Softmax turns them into zero probability, so a character cannot look ahead at its answer."><span class="line-no">112</span><span class="source-text">        scores = scores.masked_fill(self.causal_mask[:T, :T], float(&quot;-inf&quot;))</span></div>
+<div class="source-row"><span class="line-no">113</span><span class="source-text">        weights = F.softmax(scores, dim=-1)</span></div>
+<div class="source-row"><span class="line-no">114</span><span class="source-text">        weights = self.attn_dropout(weights)</span></div>
+<div class="source-row"><span class="line-no">115</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">116</span><span class="source-text">        # Weighted mixture of values, independently in each head.</span></div>
+<div class="source-row" data-tip="Attention weights decide how much to take from each Value vector. A query can combine information from earlier positions."><span class="line-no">117</span><span class="source-text">        out = weights @ v  # [B,4,T,32]</span></div>
+<div class="source-row"><span class="line-no">118</span><span class="source-text">        out = out.transpose(1, 2).contiguous().view(B, T, C)  # join heads -&gt; [B,T,128]</span></div>
+<div class="source-row"><span class="line-no">119</span><span class="source-text">        return self.resid_dropout(self.out_proj(out))</span></div>
+<div class="source-row"><span class="line-no">120</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">121</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">122</span><span class="source-text"># 6. Feed-forward network and Transformer block</span></div>
+<div class="source-row"><span class="line-no">123</span><span class="source-text">class FeedForward(nn.Module):</span></div>
+<div class="source-row"><span class="line-no">124</span><span class="source-text">    def __init__(self):</span></div>
+<div class="source-row"><span class="line-no">125</span><span class="source-text">        super().__init__()</span></div>
+<div class="source-row"><span class="line-no">126</span><span class="source-text">        self.net = nn.Sequential(</span></div>
+<div class="source-row" data-tip="The MLP temporarily expands 128 features to 512. It transforms each position independently; attention is the operation that mixes positions."><span class="line-no">127</span><span class="source-text">            nn.Linear(N_EMBD, 4 * N_EMBD),  # 128 -&gt; 512: expand each token&#x27;s features.</span></div>
+<div class="source-row"><span class="line-no">128</span><span class="source-text">            nn.ReLU(),</span></div>
+<div class="source-row"><span class="line-no">129</span><span class="source-text">            nn.Linear(4 * N_EMBD, N_EMBD),  # 512 -&gt; 128: project back to model width.</span></div>
+<div class="source-row"><span class="line-no">130</span><span class="source-text">            nn.Dropout(DROPOUT),</span></div>
+<div class="source-row"><span class="line-no">131</span><span class="source-text">        )</span></div>
+<div class="source-row"><span class="line-no">132</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">133</span><span class="source-text">    def forward(self, x):</span></div>
+<div class="source-row"><span class="line-no">134</span><span class="source-text">        return self.net(x)</span></div>
+<div class="source-row"><span class="line-no">135</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">136</span><span class="source-text">class TransformerBlock(nn.Module):</span></div>
+<div class="source-row"><span class="line-no">137</span><span class="source-text">    def __init__(self):</span></div>
+<div class="source-row"><span class="line-no">138</span><span class="source-text">        super().__init__()</span></div>
+<div class="source-row"><span class="line-no">139</span><span class="source-text">        self.ln1 = nn.LayerNorm(N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">140</span><span class="source-text">        self.attention = MultiHeadSelfAttention()</span></div>
+<div class="source-row"><span class="line-no">141</span><span class="source-text">        self.ln2 = nn.LayerNorm(N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">142</span><span class="source-text">        self.feed_forward = FeedForward()</span></div>
+<div class="source-row"><span class="line-no">143</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">144</span><span class="source-text">    def forward(self, x):</span></div>
+<div class="source-row"><span class="line-no">145</span><span class="source-text">        # Pre-LayerNorm + residual: keep the original signal and add the learned update.</span></div>
+<div class="source-row" data-tip="Pre-LayerNorm residual connection: normalize the input, learn an attention update, then add that update to the untouched original stream."><span class="line-no">146</span><span class="source-text">        x = x + self.attention(self.ln1(x))</span></div>
+<div class="source-row"><span class="line-no">147</span><span class="source-text">        x = x + self.feed_forward(self.ln2(x))</span></div>
+<div class="source-row"><span class="line-no">148</span><span class="source-text">        return x</span></div>
+<div class="source-row"><span class="line-no">149</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">150</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">151</span><span class="source-text"># 7. MiniGPT model</span></div>
+<div class="source-row"><span class="line-no">152</span><span class="source-text">class MiniGPT(nn.Module):</span></div>
+<div class="source-row"><span class="line-no">153</span><span class="source-text">    def __init__(self, vocab_size):</span></div>
+<div class="source-row"><span class="line-no">154</span><span class="source-text">        super().__init__()</span></div>
+<div class="source-row"><span class="line-no">155</span><span class="source-text">        self.token_embedding = nn.Embedding(vocab_size, N_EMBD)</span></div>
+<div class="source-row" data-tip="Token embedding says which character this is. Position embedding says where it occurs. Without position information, order would be ambiguous."><span class="line-no">156</span><span class="source-text">        self.position_embedding = nn.Embedding(BLOCK_SIZE, N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">157</span><span class="source-text">        self.embedding_dropout = nn.Dropout(DROPOUT)</span></div>
+<div class="source-row"><span class="line-no">158</span><span class="source-text">        self.blocks = nn.Sequential(*[TransformerBlock() for _ in range(N_LAYER)])</span></div>
+<div class="source-row"><span class="line-no">159</span><span class="source-text">        self.final_ln = nn.LayerNorm(N_EMBD)</span></div>
+<div class="source-row"><span class="line-no">160</span><span class="source-text">        self.lm_head = nn.Linear(N_EMBD, vocab_size)</span></div>
+<div class="source-row"><span class="line-no">161</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">162</span><span class="source-text">    def forward(self, idx, targets=None):</span></div>
+<div class="source-row"><span class="line-no">163</span><span class="source-text">        B, T = idx.shape</span></div>
+<div class="source-row"><span class="line-no">164</span><span class="source-text">        if T &gt; BLOCK_SIZE:</span></div>
+<div class="source-row"><span class="line-no">165</span><span class="source-text">            raise ValueError(f&quot;Sequence length {T} exceeds BLOCK_SIZE={BLOCK_SIZE}&quot;)</span></div>
+<div class="source-row"><span class="line-no">166</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">167</span><span class="source-text">        positions = torch.arange(T, device=idx.device)</span></div>
+<div class="source-row"><span class="line-no">168</span><span class="source-text">        tok = self.token_embedding(idx)          # [B,T] -&gt; [B,T,128]</span></div>
+<div class="source-row"><span class="line-no">169</span><span class="source-text">        pos = self.position_embedding(positions) # [T] -&gt; [T,128], broadcast over B</span></div>
+<div class="source-row"><span class="line-no">170</span><span class="source-text">        x = self.embedding_dropout(tok + pos)</span></div>
+<div class="source-row"><span class="line-no">171</span><span class="source-text">        x = self.blocks(x)</span></div>
+<div class="source-row"><span class="line-no">172</span><span class="source-text">        x = self.final_ln(x)</span></div>
+<div class="source-row" data-tip="The LM head maps each 128-number hidden vector to 65 scores, one for every character in the vocabulary."><span class="line-no">173</span><span class="source-text">        logits = self.lm_head(x)                 # [B,T,128] -&gt; [B,T,65]</span></div>
+<div class="source-row"><span class="line-no">174</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">175</span><span class="source-text">        loss = None</span></div>
+<div class="source-row"><span class="line-no">176</span><span class="source-text">        if targets is not None:</span></div>
+<div class="source-row"><span class="line-no">177</span><span class="source-text">            # Cross entropy consumes raw logits; do not apply softmax first.</span></div>
+<div class="source-row" data-tip="Cross entropy compares the raw 65 logits with the correct next-character IDs. Do not softmax logits before passing them to cross_entropy."><span class="line-no">178</span><span class="source-text">            loss = F.cross_entropy(logits.reshape(B * T, vocab_size), targets.reshape(B * T))</span></div>
+<div class="source-row"><span class="line-no">179</span><span class="source-text">        return logits, loss</span></div>
+<div class="source-row"><span class="line-no">180</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">181</span><span class="source-text">model = MiniGPT(vocab_size).to(device)</span></div>
+<div class="source-row"><span class="line-no">182</span><span class="source-text">print(&quot;Model created on:&quot;, device)</span></div>
+<div class="source-row"><span class="line-no">183</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">184</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">185</span><span class="source-text"># 8. Sanity check and parameter count</span></div>
+<div class="source-row"><span class="line-no">186</span><span class="source-text">logits, loss = model(xb, yb)</span></div>
+<div class="source-row"><span class="line-no">187</span><span class="source-text">print(&quot;Input:&quot;, xb.shape)</span></div>
+<div class="source-row"><span class="line-no">188</span><span class="source-text">print(&quot;Logits:&quot;, logits.shape)  # [64,256,65]: 65 scores at every input position.</span></div>
+<div class="source-row"><span class="line-no">189</span><span class="source-text">print(&quot;Loss:&quot;, loss.item())</span></div>
+<div class="source-row"><span class="line-no">190</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">191</span><span class="source-text">num_params = sum(p.numel() for p in model.parameters() if p.requires_grad)</span></div>
+<div class="source-row"><span class="line-no">192</span><span class="source-text">print(&quot;Trainable parameters:&quot;, f&quot;{num_params:,}&quot;)  # 842,817 for this architecture.</span></div>
+<div class="source-row"><span class="line-no">193</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">194</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">195</span><span class="source-text"># 9. Evaluation helper</span></div>
+<div class="source-row"><span class="line-no">196</span><span class="source-text">@torch.no_grad()</span></div>
+<div class="source-row"><span class="line-no">197</span><span class="source-text">def estimate_loss():</span></div>
+<div class="source-row" data-tip="Evaluation mode disables Dropout. It does not turn off gradient tracking; @torch.no_grad() handles that during evaluation or generation."><span class="line-no">198</span><span class="source-text">    model.eval()  # Disable dropout while measuring; this does not itself disable gradients.</span></div>
+<div class="source-row"><span class="line-no">199</span><span class="source-text">    results = {}</span></div>
+<div class="source-row"><span class="line-no">200</span><span class="source-text">    for split in [&quot;train&quot;, &quot;val&quot;]:</span></div>
+<div class="source-row"><span class="line-no">201</span><span class="source-text">        losses = torch.zeros(EVAL_BATCHES)</span></div>
+<div class="source-row"><span class="line-no">202</span><span class="source-text">        for k in range(EVAL_BATCHES):</span></div>
+<div class="source-row"><span class="line-no">203</span><span class="source-text">            X, Y = get_batch(split)</span></div>
+<div class="source-row"><span class="line-no">204</span><span class="source-text">            _, loss = model(X, Y)</span></div>
+<div class="source-row"><span class="line-no">205</span><span class="source-text">            losses[k] = loss.item()</span></div>
+<div class="source-row"><span class="line-no">206</span><span class="source-text">        results[split] = losses.mean().item()</span></div>
+<div class="source-row"><span class="line-no">207</span><span class="source-text">    model.train()</span></div>
+<div class="source-row"><span class="line-no">208</span><span class="source-text">    return results</span></div>
+<div class="source-row"><span class="line-no">209</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">210</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">211</span><span class="source-text"># 10. Train MiniGPT</span></div>
+<div class="source-row"><span class="line-no">212</span><span class="source-text">optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)</span></div>
+<div class="source-row"><span class="line-no">213</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">214</span><span class="source-text">for step in range(MAX_ITERS):</span></div>
+<div class="source-row"><span class="line-no">215</span><span class="source-text">    if step % EVAL_INTERVAL == 0:</span></div>
+<div class="source-row"><span class="line-no">216</span><span class="source-text">        losses = estimate_loss()</span></div>
+<div class="source-row"><span class="line-no">217</span><span class="source-text">        print(f&quot;Step {step:5d} | Train Loss: {losses[&#x27;train&#x27;]:.4f} | Val Loss: {losses[&#x27;val&#x27;]:.4f}&quot;)</span></div>
+<div class="source-row"><span class="line-no">218</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">219</span><span class="source-text">    model.train()</span></div>
+<div class="source-row"><span class="line-no">220</span><span class="source-text">    X, Y = get_batch(&quot;train&quot;)</span></div>
+<div class="source-row"><span class="line-no">221</span><span class="source-text">    _, loss = model(X, Y)</span></div>
+<div class="source-row" data-tip="Clear gradients from the previous update. Otherwise PyTorch accumulates gradients across backward passes."><span class="line-no">222</span><span class="source-text">    optimizer.zero_grad(set_to_none=True)</span></div>
+<div class="source-row" data-tip="Compute gradients: how should each trainable parameter change to reduce the loss?"><span class="line-no">223</span><span class="source-text">    loss.backward()</span></div>
+<div class="source-row" data-tip="AdamW uses the gradients to update the model parameters."><span class="line-no">224</span><span class="source-text">    optimizer.step()</span></div>
+<div class="source-row"><span class="line-no">225</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">226</span><span class="source-text">print(&quot;Training complete!&quot;)</span></div>
+<div class="source-row"><span class="line-no">227</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">228</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">229</span><span class="source-text"># 11. Save weights to Google Drive (run the mount cell first in Colab)</span></div>
+<div class="source-row"><span class="line-no">230</span><span class="source-text"># Saving state_dict keeps the learned parameters. The model class and tokenizer are defined above.</span></div>
+<div class="source-row"><span class="line-no">231</span><span class="source-text">drive_dir = Path(&quot;/content/drive/MyDrive&quot;)</span></div>
+<div class="source-row"><span class="line-no">232</span><span class="source-text"># If Drive is mounted (as we did in Colab), save there; otherwise save beside the notebook.</span></div>
+<div class="source-row"><span class="line-no">233</span><span class="source-text">SAVE_PATH = drive_dir / &quot;minigpt.pth&quot; if drive_dir.exists() else Path(&quot;minigpt.pth&quot;)</span></div>
+<div class="source-row" data-tip="state_dict stores learned tensors, not the Python class or tokenizer. Recreate the same model architecture and character-ID mapping before loading it."><span class="line-no">234</span><span class="source-text">torch.save(model.state_dict(), SAVE_PATH)</span></div>
+<div class="source-row"><span class="line-no">235</span><span class="source-text">print(&quot;Saved to:&quot;, SAVE_PATH)</span></div>
+<div class="source-row"><span class="line-no">236</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">237</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">238</span><span class="source-text"># 12. Generate new characters</span></div>
+<div class="source-row"><span class="line-no">239</span><span class="source-text">@torch.no_grad()</span></div>
+<div class="source-row"><span class="line-no">240</span><span class="source-text">def generate(model, idx, max_new_tokens):</span></div>
+<div class="source-row" data-tip="Evaluation mode disables Dropout. It does not turn off gradient tracking; @torch.no_grad() handles that during evaluation or generation."><span class="line-no">241</span><span class="source-text">    model.eval()  # Inference: dropout off. @torch.no_grad also prevents gradient tracking.</span></div>
+<div class="source-row"><span class="line-no">242</span><span class="source-text">    for _ in range(max_new_tokens):</span></div>
+<div class="source-row"><span class="line-no">243</span><span class="source-text">        idx_cond = idx[:, -BLOCK_SIZE:]   # Keep only the context the model can accept.</span></div>
+<div class="source-row"><span class="line-no">244</span><span class="source-text">        logits, _ = model(idx_cond)       # [B,T,65]: scores at every position.</span></div>
+<div class="source-row" data-tip="Keep the last time position, but all 65 vocabulary scores. Those scores predict the character after the final input character."><span class="line-no">245</span><span class="source-text">        logits = logits[:, -1, :]         # Last position, all 65 possible next characters.</span></div>
+<div class="source-row" data-tip="Softmax turns scores into probabilities that add to 1. It does not select a character by itself."><span class="line-no">246</span><span class="source-text">        probs = F.softmax(logits, dim=-1) # Turn scores into probabilities.</span></div>
+<div class="source-row"><span class="line-no">247</span><span class="source-text">        # multinomial samples by probability; argmax would always pick the single largest score.</span></div>
+<div class="source-row" data-tip="Sample one token ID using the probabilities. More likely characters are chosen more often; lower-probability options can still appear."><span class="line-no">248</span><span class="source-text">        idx_next = torch.multinomial(probs, num_samples=1)</span></div>
+<div class="source-row" data-tip="Append the sampled ID to the sequence. The next loop iteration now has one more character of context."><span class="line-no">249</span><span class="source-text">        idx = torch.cat((idx, idx_next), dim=1)  # Append the sampled token ID.</span></div>
+<div class="source-row"><span class="line-no">250</span><span class="source-text">    return idx</span></div>
+<div class="source-row"><span class="line-no">251</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">252</span><span class="source-text">&nbsp;</span></div>
+<div class="source-row"><span class="line-no">253</span><span class="source-text"># 13. Prompt playground</span></div>
+<div class="source-row"><span class="line-no">254</span><span class="source-text"># This model is a text completer trained on plays, not an instruction-following chatbot.</span></div>
+<div class="source-row" data-tip="Evaluation mode disables Dropout. It does not turn off gradient tracking; @torch.no_grad() handles that during evaluation or generation."><span class="line-no">255</span><span class="source-text">model.eval()</span></div>
+<div class="source-row"><span class="line-no">256</span><span class="source-text">while True:</span></div>
+<div class="source-row"><span class="line-no">257</span><span class="source-text">    prompt = input(&quot;\nYou (type exit to stop): &quot;)</span></div>
+<div class="source-row"><span class="line-no">258</span><span class="source-text">    if prompt.lower() == &quot;exit&quot;:</span></div>
+<div class="source-row"><span class="line-no">259</span><span class="source-text">        break</span></div>
+<div class="source-row"><span class="line-no">260</span><span class="source-text">    if not prompt:</span></div>
+<div class="source-row"><span class="line-no">261</span><span class="source-text">        print(&quot;Enter at least one character so the model has context.&quot;)</span></div>
+<div class="source-row"><span class="line-no">262</span><span class="source-text">        continue</span></div>
+<div class="source-row"><span class="line-no">263</span><span class="source-text">    unknown = [ch for ch in prompt if ch not in stoi]</span></div>
+<div class="source-row"><span class="line-no">264</span><span class="source-text">    if unknown:</span></div>
+<div class="source-row"><span class="line-no">265</span><span class="source-text">        print(&quot;These characters are outside the training vocabulary:&quot;, repr(unknown))</span></div>
+<div class="source-row"><span class="line-no">266</span><span class="source-text">        continue</span></div>
+<div class="source-row"><span class="line-no">267</span><span class="source-text">    context = torch.tensor([encode(prompt)], dtype=torch.long, device=device)</span></div>
+<div class="source-row"><span class="line-no">268</span><span class="source-text">    generated = generate(model, context, 300)</span></div>
+<div class="source-row"><span class="line-no">269</span><span class="source-text">    new_ids = generated[0, context.shape[1]:].tolist()</span></div>
+<div class="source-row"><span class="line-no">270</span><span class="source-text">    print(decode(new_ids))</span></div></div></section>
+<section class="panel" id="questions" role="tabpanel"><div class="section-head"><div><h2>Questions, confusions & lessons</h2><div class="muted">Repeated questions consolidated into one answer each.</div></div></div><div class="faq-layout"><aside class="faq-nav card"><h3>How to use this</h3><p>Open a question to reveal its consolidated explanation. Use the browser's find shortcut to locate a term such as “transpose”, “argmax”, or “causal mask”.</p><p style="margin-top:12px">These notes capture the concepts and common sticking points from the build, not a verbatim chat transcript.</p></aside><div class="faq-list"><details class="faq-item"><summary>What exactly is a token here?</summary><p>In this project, one token is one character. A token is simply the unit the tokenizer maps to an ID; in other models it may be a word piece, punctuation mark, or byte sequence.</p></details>
+<details class="faq-item"><summary>Why is the vocabulary size 65?</summary><p>Tiny Shakespeare contains 65 unique characters under this character-level tokenizer. The vocabulary is the set of unique characters, not the number of words in the dataset.</p></details>
+<details class="faq-item"><summary>What is the difference between batch size and block size?</summary><p>Batch size 64 means 64 training examples are sampled together. Block size 256 means each example contains 256 consecutive input characters. The x tensor is [64, 256].</p></details>
+<details class="faq-item"><summary>Are all 64 sequences processed together?</summary><p>Yes. The batch is processed in parallel by tensor operations. Within each sequence, the 256 positions are also handled together in the training forward pass. Batches and optimizer steps happen one after another.</p></details>
+<details class="faq-item"><summary>Why are targets shifted by one?</summary><p>At input position t, the model should predict character t+1. So x might be H E L L and y is E L L O. This is next-token prediction.</p></details>
+<details class="faq-item"><summary>Why do embeddings have shape [64, 256, 128]?</summary><p>There are 64 examples, 256 character positions per example, and each character becomes a 128-number vector. Position embeddings have shape [256, 128] and broadcast over the batch.</p></details>
+<details class="faq-item"><summary>What are Q, K, and V in plain language?</summary><p>Query is what the current position is looking for. Key is what each position offers for matching. Value is the content that gets mixed into the result. All three are learned linear projections of the hidden states.</p></details>
+<details class="faq-item"><summary>Why do 4 heads have dimension 32 each?</summary><p>The model width is 128 and there are 4 heads, so 128 / 4 = 32. The full projections are still 128 wide; splitting reorganizes those features into four independent attention heads.</p></details>
+<details class="faq-item"><summary>What does transpose(1, 2) do?</summary><p>Before splitting, the shape is [batch, time, heads, head_dim]. Transpose swaps the time and head axes to [batch, heads, time, head_dim], so attention is calculated separately per head.</p></details>
+<details class="faq-item"><summary>Why is the attention score matrix [64, 4, 256, 256]?</summary><p>For every batch item and head, each of the 256 query positions gets a score against each of the 256 key positions. That creates a 256-by-256 matrix per head.</p></details>
+<details class="faq-item"><summary>Why do we need a causal mask?</summary><p>During training, the full sequence is present. Without a mask, an early position could look at later characters and cheat. Future scores are set to -infinity, which become zero after softmax.</p></details>
+<details class="faq-item"><summary>What is the residual connection doing?</summary><p>It adds a learned update to the original stream: x = x + sublayer(LayerNorm(x)). This gives information and gradients a direct path around the attention or feed-forward sublayer.</p></details>
+<details class="faq-item"><summary>Why LayerNorm before attention and FFN?</summary><p>This is a Pre-LayerNorm block. It normalizes the features at each token position before the sublayer. It does not change the [B, T, 128] shape.</p></details>
+<details class="faq-item"><summary>Why is the FeedForward 128 → 512 → 128?</summary><p>It expands the feature width fourfold, applies a non-linearity, and projects back to 128. It transforms each position independently; attention is what mixes information across positions.</p></details>
+<details class="faq-item"><summary>What are logits?</summary><p>Logits are the raw scores before softmax. At each position this model outputs 65 logits, one per possible next character. The shape is [B, T, 65].</p></details>
+<details class="faq-item"><summary>Why pass raw logits to CrossEntropyLoss?</summary><p>PyTorch&#x27;s cross_entropy combines log-softmax and negative log-likelihood internally. Applying softmax first is unnecessary and numerically less stable.</p></details>
+<details class="faq-item"><summary>What is the difference between model.eval() and no_grad()?</summary><p>model.eval() changes layers such as Dropout to inference behaviour. torch.no_grad() stops PyTorch from building a gradient graph. They solve different problems and are often used together for generation.</p></details>
+<details class="faq-item"><summary>Why logits[:, -1, :]?</summary><p>The middle axis is time. -1 selects the final input position; the last colon keeps all 65 vocabulary scores. Those scores predict the character after the prompt.</p></details>
+<details class="faq-item"><summary>What is the difference between argmax and multinomial?</summary><p>argmax returns the index of the highest-probability character every time (greedy decoding). multinomial samples an index according to the probability distribution, so high-probability characters are more likely but alternatives can occur.</p></details>
+<details class="faq-item"><summary>Why does generation append the sampled ID?</summary><p>The model needs the new character as context for the next prediction. torch.cat adds the new token ID along the sequence dimension, and the loop repeats.</p></details>
+<details class="faq-item"><summary>Why crop to the last BLOCK_SIZE tokens?</summary><p>The position embedding table and attention context are limited to 256 positions. Cropping keeps the input within the model&#x27;s context window.</p></details>
+<details class="faq-item"><summary>Does this model behave like ChatGPT?</summary><p>No. It was trained to continue Shakespeare-like text, not follow instructions or answer questions. A prompt is a continuation cue, not a chat instruction.</p></details>
+<details class="faq-item"><summary>What does saving state_dict save?</summary><p>It saves learned parameter tensors. It does not save the Python class definition, configuration, or stoi/itos tokenizer mappings. Recreate the same architecture and tokenizer before loading.</p></details>
+<details class="faq-item"><summary>What does KV cache change?</summary><p>It stores old Keys and Values so they do not need to be recomputed for every generated token. The new token&#x27;s Query still attends over the entire cached history. The cache is separate per layer and head.</p></details>
+<details class="faq-item"><summary>Does KV cache mean attention only sees the newest token?</summary><p>No. Only the new token is newly projected, but its query attends to all cached past keys and uses all corresponding cached values.</p></details>
+<details class="faq-item"><summary>Why can cached one-token attention skip the causal mask?</summary><p>When processing one new token, the cache contains only past tokens plus the current token. There are no future positions in that cache to block.</p></details>
+<details class="faq-item"><summary>What did our first training run show?</summary><p>The recorded checkpoints fell from roughly 3.98 train/3.99 validation loss at step 0 to 1.96 train/2.04 validation at step 1,500. The samples picked up character/dialogue structure but were not reliably coherent yet.</p></details></div></div></section>
+<div class="footer">MiniGPT Learning Lab · rebuilt from our learning notes · Part 2 notebook is the same complete source in one executable cell.</div>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+let scale=1;const svgEl=document.getElementById('architecture');function applyZoom(){svgEl.style.transform=`scale(${scale})`;}document.getElementById('zoomIn').onclick=()=>{scale=Math.min(2.6,scale+.2);applyZoom()};document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.45,scale-.2);applyZoom()};document.getElementById('fit').onclick=()=>{scale=1;applyZoom()};
+const search=document.getElementById('sourceSearch');const rows=[...document.querySelectorAll('.source-row')];document.getElementById('sourceCount').textContent=`${rows.length} lines · hover highlighted rows for notes`;search.addEventListener('input',()=>{const q=search.value.toLowerCase();let visible=0;rows.forEach(r=>{const yes=r.innerText.toLowerCase().includes(q);r.style.display=yes?'flex':'none';if(yes)visible++});document.getElementById('sourceCount').textContent=`${visible} of ${rows.length} lines shown`});
+</script>
+</body></html>

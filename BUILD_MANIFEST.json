@@ -4,6 +4,18 @@
   "full_view_source_lines": 270,
   "faq_items": 27,
   "architecture_parameters": 842817,
+  "architecture_diagram": "docs/architecture.svg and docs/architecture.png",
+  "architecture_diagram_contents": [
+    "end-to-end token and positional embedding flow",
+    "four-block Transformer stack with one block expanded",
+    "pre-LayerNorm and residual connections",
+    "Q/K/V projections and four 32-dimensional heads",
+    "scaled dot-product attention and causal mask",
+    "concatenation, output projection and feed-forward network",
+    "final LayerNorm and language-model head",
+    "training and generation paths",
+    "parameter count breakdown"
+  ],
   "files": [
     ".nojekyll",
     "requirements.txt",
